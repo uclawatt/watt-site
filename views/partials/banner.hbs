@@ -1,0 +1,8 @@
+<div class="page-banner{{#if artwork}} page-banner-artwork{{/if}}{{#unless image}} page-banner-title-only{{/unless}}">
+    {{#if image}}
+    <img class="page-banner-image" src="{{image}}" width="{{width}}" height="{{height}}" alt="{{alt}}">
+    {{/if}}
+    {{#if title}}
+    <h1 class="page-heading">{{title}}</h1>
+    {{/if}}
+</div>

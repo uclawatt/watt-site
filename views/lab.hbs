@@ -1,16 +1,14 @@
 {{> header}}
-<div class="page-cover-photo"  style="--img: url(../img/backgroundphotos/Lab.png)">
-
-</div>
+{{> banner image="/img/backgroundphotos/Lab.png" width=841 height=465 alt="Lab" artwork=true}}
 <div class="page-body">
     <div class="page-wrapper home-container container lab-page">
         <div class="home-div">
             <div class="page-content fam-card col sm-24 md-24 lg-24">
-                <div class="lab-hours-heading">
-                    Visit our lab in Boelter Hall 3750 during our lab hours!
-                </div>
+                <h1 class="section-heading">WATT Lab</h1>
+                <p class="lab-visit-summary">Boelter Hall 3750 &middot; Monday&ndash;Friday, noon&ndash;4 p.m.</p>
+                {{> lab_day_picker tableId="lab-hours"}}
                 <div class="lab-hours-wrapper">
-                    <table class="lab-hours-table">
+                    <table class="lab-hours-table" id="lab-hours">
                         <tr>
                             <th></th>
                             <th style="background-color: #5cccb4;">MONDAY</th>
@@ -54,12 +52,7 @@
                     </table>
                 </div>
                 <div class="home-container container lab-content-container">
-                    <p>Visit our lab in Boelter Hall 3750! It's open to WATT members and affiliates
-                    Monday through Friday from 12 PM to 4 PM, unless otherwise noted. The lab is a
-                    collaborative space where you can hang out, do homework, and meet new people.
-                    Please be mindful and respectful of others while using the space. Please refer
-                    to our Lab Space Rules for more information.
-                    </p>
+                    <p>Drop by for a snack, a place to work on homework, or a chat with the officers. WATT members and affiliates are welcome. Hours may vary, so check the schedule before you head over. Help us keep the lab comfortable for everyone by following the lab space rules.</p>
                 </div>
 
                 <div class="home-container container">

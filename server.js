@@ -75,7 +75,8 @@ var boardMembers = [
     image: 'img/board-members26/nina.webp' },
   { name: 'Diya', 
     role: 'Treasurer',
-    image: 'img/board-members26/diya.webp' },
+    image: 'img/board-members26/diya.webp',
+    caption: "Listening to music and watching TV are two things I love! Some of my favorite artists are Harry Styles and Dua Lipa, and a show I would recommend is Parks & Recreation.\n4th year Applied Math from Pittsburgh, PA."},
   {
     name: 'Ambreal',
     image: 'img/board-members26/ambreal.webp',
@@ -95,6 +96,38 @@ var boardMembers = [
   },
 
 ];
+var houseScores = [
+  { id: 'gryffinductor', name: 'GryffInductor', points: 15 },
+  { id: 'ravencapacitor', name: 'RavenCapacitor', points: 34 },
+  { id: 'hufflepower', name: 'HufflePower', points: 47 },
+  { id: 'slytherohm', name: 'SlytherOhm', points: 30 }
+];
+
+function getHousePodium(houses) {
+  var standings = houses.slice().sort((first, second) => second.points - first.points);
+  var placeLabels = ['1st place', '2nd place', '3rd place'];
+  var podium = [];
+
+  for (const [index, house] of standings.entries()) {
+    const previous = podium.at(-1);
+    if (previous && previous.points === house.points) {
+      previous.houses.push(house);
+      previous.tied = true;
+      continue;
+    }
+
+    if (index >= placeLabels.length) break;
+    podium.push({
+      rank: index + 1,
+      label: placeLabels[index],
+      points: house.points,
+      houses: [house]
+    });
+  }
+
+  return podium;
+}
+
 var mailgunAuth = process.env.MAILGUN_API_KEY && process.env.MAILGUN_DOMAIN ? {
   auth: {
     api_key: process.env.MAILGUN_API_KEY,
@@ -160,7 +193,12 @@ app.use(function (req, res, next) {
 });
 
 app.use(express.static(path.join(__dirname, 'public'), {
-  maxAge: process.env.VERCEL ? '1h' : 0
+  maxAge: process.env.VERCEL ? '1h' : 0,
+  setHeaders: function (res, filePath) {
+    if (path.extname(filePath).toLowerCase() === '.avif') {
+      res.setHeader('Content-Type', 'image/avif');
+    }
+  }
 }));
 
 // Static assets are handled above, leaving this log focused on page and API requests.
@@ -190,7 +228,7 @@ router.get("/lab",function(req,res){
 });
 
 router.get("/families",function(req,res){
-    res.render('families');
+    res.render('families', { houseScores: houseScores, housePodium: getHousePodium(houseScores) });
 });
 
 router.get("/contact",function(req,res){
@@ -211,7 +249,6 @@ router.post("/contact", express.urlencoded({ extended: false, limit: '20kb' }), 
   var name = req.body.inputname;
   var email = req.body.inputemail;
   var comment = req.body.inputcomment;
-  var isError = false;
 
   if (typeof name !== 'string' || typeof email !== 'string' || typeof comment !== 'string' ||
       name.trim().length < 1 || name.length > 120 || /[\r\n]/.test(name) || email.length > 254 || /[\r\n]/.test(email) || comment.trim().length < 1 || comment.length > 5000 ||
@@ -229,9 +266,7 @@ router.post("/contact", express.urlencoded({ extended: false, limit: '20kb' }), 
     from: name +  " <" + email + ">",
     to: 'tnkhan8042@gmail.com',
     subject: 'Message from Website Contact page',
-    text: comment,
-    err: isError
-
+    text: comment
   };
   mailTransport.sendMail(mailOptions, function (error, info) {
     if (error) {
@@ -255,6 +290,10 @@ router.get("/projects",function(req,res){
   res.render('projects');
 });
 
+router.get("/soiree", function (req, res) {
+  res.render('soiree');
+});
+
 router.get("/applytosponsor",function(req,res){
   res.render('applytosponsor');
 });
@@ -269,13 +308,6 @@ router.get("/donate",function(req,res){
 
 router.get("/recordings",function(req,res){
   res.render('recordings');
-});
-
-// Google Site Verification
-
-// WATT Email
-router.get("/googlea2a112487327d175",function(req,res){
-  res.render('googlea2a112487327d175');
 });
 
 app.use("/",router);

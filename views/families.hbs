@@ -1,7 +1,5 @@
 {{> header}}
-<div class="page-cover-photo" style="--img: url(../img/backgroundphotos/mmentorship.png)">
-
-</div>
+{{> banner image="/img/backgroundphotos/mmentorship.png" width=1366 height=768 alt="Mentorship" artwork=true}}
 <div class="page-body mentorship-page">
     <div class="page-wrapper fam-container container">
         <div class="page-content-outline">
@@ -10,8 +8,8 @@
                     <img src="img/logos/hogwatts.png" alt="Mentorship Logo" class="mentor-main-pic"></img>
                 </div>
                 <div class="page-content fam-card-text col sm-14 md-18" >
-                    <p class="green-card-title">Welcome to HogWATTs!</p>
-                    <p class="fam-card-description"> Our mentorship program creates a fun, supportive community for our mentors and mentees who seek us for career, academic, and personal growth! We pair incoming students with mentors based off of similar background/interests and sort them into one of our family houses below where they form relationships with other engineers who have similar goals.</p>
+                    <h1 class="section-heading">Welcome to HogWATTs!</h1>
+                    <p class="fam-card-description">Find your people at HogWATTs. Our four mentorship houses bring newer students and upperclassmen together, so you have someone to ask about classes and familiar faces to say hi to on campus. You'll meet your house at the Sorting Hat gathering and get to know everyone over dinner and other get-togethers.</p>
 
                 </div>
             </div>
@@ -72,14 +70,32 @@
             </div>
             <div class="page-content fam-card-text col sm-10 md-9 lg-10" style="margin-top: 6%; display: inline-block;">
                     <p class="green-card-title" style="margin-bottom: 10%;">House Points</p>
-                    <p class="house-card-title house-gryffinductor">GryffInductor: 0</p>
-                    <p class="house-card-title house-ravencapacitor">RavenCapacitor: 0</p>
-                    <p class="house-card-title house-hufflepower">HufflePower: 0</p>
-                    <p class="house-card-title house-slytherohm">SlytherOhm: 0</p>
+                    {{#each houseScores}}
+                    <p class="house-card-title house-{{id}}"><a href="#{{id}}">{{name}}</a>: {{points}}</p>
+                    {{/each}}
              </div>
         </div>
 
-        <div class="home-div mentorship-house-card">
+        <section class="house-podium" aria-labelledby="house-podium-title">
+            <h2 id="house-podium-title">House Podium</h2>
+            <ol class="house-placements" role="list">
+                {{#each housePodium}}
+                <li data-rank="{{rank}}">
+                    <ul class="house-placement-names" role="list">
+                        {{#each houses}}
+                        <li class="house-{{id}}"><a href="#{{id}}">{{name}}</a></li>
+                        {{/each}}
+                    </ul>
+                    <div class="house-podium-step">
+                        <strong>{{#if tied}}Tied for {{/if}}{{label}}</strong>
+                        <span>{{points}} pts</span>
+                    </div>
+                </li>
+                {{/each}}
+            </ol>
+        </section>
+
+        <div class="home-div mentorship-house-card" id="gryffinductor" tabindex="-1">
             <div class="fam-pic page-content-photo col xs-20 sm-7 md-4">
                 <img src="img/mentorship/gryf.png" alt="GryffInductor Logo" class="mentor-pic"></img>
             </div>
@@ -89,12 +105,13 @@
 
                 </p>
                 <p class="fam-card-heads">Prefects: Bella and Priya</p>
-                <p class="fam-card-description">Gryffinductor is the jack of all trades and master of ALL. We are the goat of goats, the top 2 but not 2, the queens of WATT, led by your fearless househeads. With a combined 4 years of being on IEEE officer board, we know our way around UCLA ECE, and with irresponsible spending habits, we know all the best food places around LA. We're also mild academic weapons with our study sessions and crafting masters with the touch of class and creativity in our demure activities that we feature at every house event. Join the winning house now!</p>
+                <p class="fam-card-description">Come for a craft night, stay for the food recommendations. Bella and Priya love getting everyone together to make things, study, and explore LA's food spots. Between them, they've spent four years on the IEEE board and are happy to share what they've learned about UCLA ECE.</p>
+                {{> house_slide src="/img/mentorship/gryffinductor-slide.webp" alt="Bella and Priya introduce GryffInductor with photos of outings, food, and crafts."}}
             </div>
         </div>
 
 
-        <div class="home-div mentorship-house-card">
+        <div class="home-div mentorship-house-card" id="ravencapacitor" tabindex="-1">
             <div class="fam-pic page-content-photo col xs-20 sm-7 md-4">
                 <img src="img/mentorship/raven.png" alt="RavenCapacitor Logo" class="mentor-pic"></img>
             </div>
@@ -104,11 +121,12 @@
 
                 </p>
                 <p class="fam-card-heads">Prefects: Zitong Wang and Angela Hu</p>
-                <p class="fam-card-description">Looking for a space that’s all about bonding and fun? RavenCapacitor, led by the amazing Zitong and Angela, is your go-to for cozy girls’ nights in—last quarter we had 🎥 movie night and 🍇 charcuterie night! Build friendships, spark creativity, and make magical memories while growing in STEM. Don’t miss out—join RavenCapacitor: The Ultimate Tech Girl Gang! 💙✨</p>
+                <p class="fam-card-description">If your ideal night involves a movie, a snack board, or making something together, you'll fit right in with RavenCapacitor. Zitong and Angela have hosted movie and charcuterie nights, and there's always room for another person on the couch.</p>
+                {{> house_slide src="/img/mentorship/ravencapacitor-slide.webp" alt="Zitong and Angela introduce RavenCapacitor with outdoor, food, and craft photos."}}
 			</div>
 		</div>
 
-        <div class="home-div mentorship-house-card">
+        <div class="home-div mentorship-house-card" id="hufflepower" tabindex="-1">
             <div class="fam-pic page-content-photo col xs-20 sm-7 md-4">
                 <img src="img/mentorship/huffle.png" class="mentor-pic" alt="HufflePower Logo"></img>
             </div>
@@ -118,11 +136,12 @@
 
                 </p>
                 <p class="fam-card-heads">Prefects: Katie T and Caroline</p>
-                <p class="fam-card-description">Led by the dynamic duo, HufflePower is all about building strong connections through social events, study sessions, and electrifying game nights. We’re here to ensure you always have a friend by your side, whether you’re tackling challenges or celebrating victories. Plug into HufflePower and let’s power through every moment together! 💪⚡✨</p>
+                <p class="fam-card-description">Katie T and Caroline bring HufflePower together for study sessions, game nights, and a chance to catch up between classes. Come hang out, find a study buddy, or bring a favorite game to share.</p>
+                {{> house_slide src="/img/mentorship/hufflepower-slide.webp" alt="Katie and Caroline introduce HufflePower with photos of hikes, study sessions, and hangouts."}}
             </div>
         </div>
 
-        <div class="home-div mentorship-house-card">
+        <div class="home-div mentorship-house-card" id="slytherohm" tabindex="-1">
             <div class="fam-pic page-content-photo col xs-20 sm-7 md-4">
                 <img src="img/mentorship/slyther.png" alt="SlytherOhm Logo" class="mentor-pic"></img>
             </div>
@@ -132,9 +151,8 @@
 
                 </p>
                 <p class="fam-card-heads">Prefects: Diya and Nina</p>
-                <p class="fam-card-description">SlytherOhm is your gateway to unforgettable experiences! From laid-back study socials to cheering at games and exploring LA’s hidden gems, there’s always something exciting happening. Join SlytherOhm for an Ohm-azing experience!
-
-</p>
+                <p class="fam-card-description">With Diya and Nina, a SlytherOhm hangout might mean studying together, cheering at a game, or exploring a new corner of LA. Come along whenever you can, even if you're still getting to know everyone.</p>
+                {{> house_slide src="/img/mentorship/slytherohm-slide.webp" alt="Diya and Nina introduce SlytherOhm with photos of sports, movie nights, and food."}}
             </div>
 		</div>
     </div>

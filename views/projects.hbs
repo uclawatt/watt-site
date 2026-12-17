@@ -1,49 +1,88 @@
 {{> header}}
-<div class="page-cover-photo" style="--img: url(../img/backgroundphotos/PProjects.png)">
-
-</div>
+{{> banner image="/img/backgroundphotos/PProjects.png" width=1366 height=768 alt="Projects" artwork=true}}
 
 <div class="page-body projects-page">
     <div class="page-wrapper home-container container">
         <div class="responsive-image-container">
-            <img src="../img/projects/hero.png">
+            <img src="/img/projects/hero.png" alt="Collage of WATT workshops and events">
         </div>
-        <div class="page-content project-section">
-            <p class="green-card-title">WATT City Project</p>
+        <div class="project-filters" hidden>
+            <div class="project-filter-options" role="group" aria-label="Filter activities">
+                <button class="interaction-button" type="button" data-project-filter="all" aria-pressed="true">All activities</button>
+                <button class="interaction-button" type="button" data-project-filter="technical" aria-pressed="false">Technical</button>
+                <button class="interaction-button" type="button" data-project-filter="community" aria-pressed="false">Community</button>
+                <button class="interaction-button" type="button" data-project-filter="careers" aria-pressed="false">Careers</button>
+            </div>
+            <p id="project-filter-status" role="status"></p>
+        </div>
+        <section class="page-content project-section" data-project-category="technical">
+            <h2 class="section-heading">WATT City Project</h2>
+            <div class="project-feature">
+                <img src="/img/projects/watt-city-prototype.webp" width="676" height="900" alt="Prototype WATT City car with exposed electronics and wiring" loading="lazy" decoding="async">
+                <div>
+                    <p class="fam-card-description">What would it take to build a tiny city where the cars talk to the traffic lights? That's what we're figuring out together in WATT City, our yearlong project. We're building self-driving cars that use wireless messages to follow speed zones and traffic signals while leaving room for other cars.</p>
+                    <p class="fam-card-description">We're also making stoplights that tell each car which signal it's approaching and what color it is. The lights cycle through green, yellow, and red. Press the pedestrian switch, and the light goes from yellow to red so the cars can stop for the crossing.</p>
+                    <p class="fam-card-description">Our goal by the end of the school year is 5&ndash;10 cars across 3&ndash;4 blocks with 2&ndash;3 stoplights and custom printed circuit boards. If you'd like to build with us, ask Alisa or Katie T where to start. All majors and experience levels are welcome.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-content project-section" data-project-category="technical">
+            <h2 class="section-heading">Workshops</h2>
+            <div class="project-feature">
+                <img src="/img/projects/workshop-circuit-boards.webp" width="411" height="438" alt="Two green circuit-board projects from a WATT workshop" loading="lazy" decoding="async">
+                <div>
+                    <p class="fam-card-description">Want to make something that lights up? Our workshops are open to every UCLA student, including anyone who's never picked up a soldering iron. We've made light-up keychains, a Tamagotchi-style virtual pet, and even a smart cup cover circuit board.</p>
+                    <p class="fam-card-description">Try your hand at circuits, soldering, or designing and simulating a circuit board. We'll learn as we go, and you'll often have something to take home.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-content project-section" data-project-category="community">
+            <h2 class="section-heading">EDI, Advocacy, Wellness</h2>
             <div class="home-div">
-                <p class="fam-card-description">WATT's yearlong technical initiative to build a miniature smart city with autonomous cars and wireless infrastructure! Cars will communicate with stoplights and other city infrastructure to navigate speed zones, pedestrians, and traffic. We're open to all majors and all experience levels, so if you're interested in learning about PCB design, wireless communication, embedded firmware, sensor calibration, computer vision, and more. Reach out to Alisa and Katie T to learn more and get involved!</p>
+                <p class="fam-card-description">Engineering feels better when you know people have your back. We make time to talk about equity, diversity, inclusion, and wellness, and we get together for things like field days and game nights. Events with ACM and SWE are another chance to meet people who care about making STEM more welcoming.</p>
             </div>
         </div>
 
-        <div class="page-content project-section">
-            <p class="green-card-title">Workshops</p>
-            <div class="home-div">
-                <p class="fam-card-description">The technical team at UCLA WATT puts on 2-3 beginner friendly workshops each quarter, which help college students gain fundamental experience with electrical and computer engineering concepts. Our workshops are open to all students at UCLA and are often attended by people outside of the ECE department. WATT Technical workshops are designed to teach technical skills in a fun, low-stress environment, often featuring cute crafts that participants can take home with them.</p>
+        <section class="page-content project-section" data-project-category="community">
+            <h2 class="section-heading">Outreach</h2>
+            <div class="project-feature">
+                <img src="/img/projects/outreach-demo.webp" width="820" height="615" alt="Two WATT members beside an outreach display" loading="lazy" decoding="async">
+                <div>
+                    <p class="fam-card-description">We bring circuits, coding, and hardware to local middle and high school classrooms so students can try engineering for themselves. At our panels, they can ask what it's like to study or work in STEM.</p>
+                    <p class="fam-card-description">Have an idea for something younger students would love to build? The Outreach Committee plans workshops together, and members get first pick of volunteer spots. It's a chance to practice leading and presenting with a team beside you. <a href="/contact">Get in touch with WATT</a> if you'd like to join us.</p>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="page-content project-section">
-            <p class="green-card-title">EDI, Advocacy, Wellness</p>
-            <div class="home-div">
-                <p class="fam-card-description">We strive to make sure everyone feels comfortable, safe, and empowered to reach their full potential of being a woman in STEM. We host events that range from more serious events to make sure people are educated on how important EDI is in STEM to fun events like field days and game nights. By hosting collaborations with  like-minded organizations such as ACM and SWE, we are able to put on events that can positively impact different communities. </p>
-            </div>
-        </div>
+        <section class="page-content project-section" data-project-category="careers">
+            <h2 class="section-heading">Professional Development</h2>
+            <p class="fam-card-description">Figuring out what you want to do after UCLA? Bring your questions to a company info session, get another pair of eyes on your r&eacute;sum&eacute;, or chat with someone at a networking dinner. We've hosted LinkedIn headshots, the Alternate Summer Plans Workshop, info sessions with Texas Instruments, Starz, and IBM, and a Lockheed Martin tech talk.</p>
+            <p class="fam-card-description">Come as you are. These events are open to students of every year, major, and gender expression.</p>
+        </section>
 
-        <div class="page-content project-section">
-            <p class="green-card-title">Outreach</p>
-            <div class="home-div">
-                <p class="fam-card-description">We work to introduce students to ECE by hosting workshops at various local high schools and at outreach events both at UCLA and externally. By hosting these workshops we hope to encourage young students to explore the field of ECE and feel empowered to pursue it!</p>
+        <section class="page-content project-section" data-project-category="community">
+            <h2 class="section-heading">Socials</h2>
+            <div class="project-feature">
+                <img src="/img/projects/outdoor-social.webp" width="645" height="472" alt="WATT members gathered around a picnic table at an outdoor social" loading="lazy" decoding="async">
+                <div>
+                    <p class="fam-card-description">Sometimes the best way to get to know someone is over boba. Join us for movie nights, painting at Sunset Rec, picnics at Janss Steps, or a boba run.</p>
+                    <p class="fam-card-description">See when we're getting together next on the <a href="/calendar">WATT calendar</a>.</p>
+                </div>
             </div>
-        </div>
+        </section>
 
-        <div class="page-content project-section">
-            <p class="green-card-title">Corporate</p>
-            <div class="home-div">
-                <p class="fam-card-description">We host career-prep workshops and professional development events to help members with the recruitment process. We provide networking opportunities with corporations, give career advice, and help develop new skills.  </p>
+        <section class="page-content project-section" data-project-category="community">
+            <h2 class="section-heading">STEMinist Soiree</h2>
+            <div class="project-feature">
+                <img src="/img/projects/steminist-soiree.webp" width="900" height="600" alt="WATT members behind the dinner table at a STEMinist Soiree" loading="lazy" decoding="async">
+                <div>
+                    <p class="fam-card-description">Pull up a chair at the STEMinist Soiree. It's an evening for students, industry professionals, UCLA faculty, and alumni to meet over dinner and mocktails, try something creative, and maybe take home a prize.</p>
+                    <p class="fam-card-description">Join us for our third annual Soir&eacute;e on January 23, 2027. See the <a href="/soiree">STEMinist Soir&eacute;e page</a> for event details and answers to common questions.</p>
+                </div>
             </div>
-        </div>
+        </section>
     </div>
 </div>
-
-
 {{> footer}}
