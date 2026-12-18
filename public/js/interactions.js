@@ -155,7 +155,39 @@ function enableBannerHighlight() {
   banner.addEventListener('pointerleave', () => banner.classList.remove('is-pointer-over'));
 }
 
+function enableCalendarEmbed() {
+  const panel = document.querySelector('[data-calendar-panel]');
+  if (!panel) return;
+
+  const toggle = panel.querySelector('.calendar-toggle');
+  const container = panel.querySelector('.calendar-embed');
+  const calendarLink = panel.querySelector('.calendar-external-link');
+
+  toggle.addEventListener('click', () => {
+    if (!container.hidden) {
+      container.replaceChildren();
+      container.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = 'Show calendar';
+      return;
+    }
+
+    const frame = document.createElement('iframe');
+    frame.title = 'WATT events calendar';
+    frame.referrerPolicy = 'no-referrer';
+    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+    frame.src = calendarLink.href;
+    container.append(frame);
+    container.hidden = false;
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.textContent = 'Hide calendar';
+  });
+
+  toggle.hidden = false;
+}
+
 enableNavigation();
+enableCalendarEmbed();
 document.querySelectorAll('.lab-day-picker select').forEach(enableLabDayPicker);
 enableProjectFilters();
 enableBackToTop();

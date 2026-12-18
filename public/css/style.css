@@ -3448,7 +3448,51 @@ h6 {
   }
 }
 
-.calendar-link-panel { text-align: center; margin: 24px auto 40px; }
+.calendar-link-panel {
+  text-align: center;
+  margin: 24px auto 40px;
+}
+
+.calendar-toggle {
+  margin-right: 12px;
+}
+
+.calendar-external-link {
+  display: inline-block;
+  margin: 8px 0;
+  font-weight: 600;
+}
+
+.calendar-privacy-note {
+  color: var(--watt-ink);
+  font-size: 0.95rem;
+  margin: 12px 0;
+}
+
+.calendar-embed {
+  margin: 22px auto 0;
+  max-width: 980px;
+}
+
+.calendar-embed iframe {
+  display: block;
+  width: 100%;
+  height: clamp(460px, 75vh, 680px);
+  border: 1px solid var(--watt-border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+@media (max-width: 540px) {
+  .calendar-toggle {
+    display: block;
+    margin: 0 auto 8px;
+  }
+
+  .calendar-toggle[hidden] {
+    display: none;
+  }
+}
 .archive-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .archive-link-card { padding: 20px; }
 .archive-link-card h2 { font-size: 1.4rem; margin: 0 0 10px; }

@@ -24,4 +24,4 @@ Open http://localhost:5000/. Restart the preview after editing templates, styles
 
 Run `npm run build` to generate `dist/`. Vercel is configured to serve that directory as static files. The local preview server is used only for development.
 
-The site does not accept form submissions or store visitor information. Calendar, photo album, video, newsletter, social media, and donation links open services when selected by a visitor. Fonts, styles, scripts, and displayed media are hosted locally. The contact page links to WATT's public email address.
+The site does not accept form submissions or store visitor information. The homepage calendar loads Google only after a visitor selects Show calendar. Calendar, photo album, video, newsletter, social media, and donation links open services when selected by a visitor. Fonts, styles, scripts, and displayed media are hosted locally. The contact page links to WATT's public email address.

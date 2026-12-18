@@ -94,7 +94,12 @@
     <h2 class="section-heading">Events</h2>
     <div class="handwritten-h3">Our Google Calendar is up to date with our latest events! Add them to your calendar!</div>
 
-    <div class="calendar-link-panel"><a class="donation-link" href="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;ctz=America%2FLos_Angeles&amp;showPrint=0&amp;src=d2llLmllZWUudWNsYUBnbWFpbC5jb20&amp;src=ZW4udXNhI2hvbGlkYXlAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%2300a688&amp;color=%230B8043">Open the WATT events calendar</a></div>
+    <div class="calendar-link-panel" data-calendar-panel>
+        <button type="button" class="interaction-button calendar-toggle" aria-controls="watt-calendar" aria-expanded="false" hidden>Show calendar</button>
+        <a class="calendar-external-link" href="https://calendar.google.com/calendar/embed?height=600&amp;wkst=1&amp;ctz=America%2FLos_Angeles&amp;showPrint=0&amp;src=d2llLmllZWUudWNsYUBnbWFpbC5jb20&amp;src=ZW4udXNhI2hvbGlkYXlAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&amp;color=%2300a688&amp;color=%230B8043">Open in Google Calendar</a>
+        <p class="calendar-privacy-note">The calendar connects to Google when you choose to show it.</p>
+        <div class="calendar-embed" id="watt-calendar" hidden></div>
+    </div>
 
     <h2 class="section-heading">Join our Newsletter!</h2>
     <div class="handwritten-h3"><a href="https://eepurl.com/b0lwSv">Sign up here!</a></div>
