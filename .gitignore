@@ -1,8 +1,10 @@
-node_modules
+node_modules/
+dist/
 .env
 .env.*
-!.env.example
 access.log
+*.log
 config.json
-.sass-cache
-desktop.inipublic/
+.sass-cache/
+desktop.ini
+.DS_Store

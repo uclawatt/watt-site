@@ -1,29 +1,27 @@
-# IEEE WATT Website
+# IEEE WATT website
 
-## Overview
-IEEE WATT's website!
-Check out our website live at [https://ieeewatt.com/](https://ieeewatt.com/) :) 
+[IEEE WATT at UCLA](https://ieeewatt.com/) is a static website. Handlebars templates are rendered into HTML at build time. The published directory contains only the generated pages and their referenced local styles, scripts, fonts, and media.
 
-## Built With
-- [Node.js](https://nodejs.org/en/): JavaScript run-time environment that executes JavaScript server-side code.
-- [Handlebars](https://handlebarsjs.com/): HTML templating engine for static rendering.
+## Local preview
 
-## Setting up the environment
-- Clone this repository.
-  - `git clone https://github.com/tanzeelak/watt-site.git`
-- Install yarn, a reliable package manager for code. 
-  - `brew install yarn`
-  - Read more about Yarn commands [here](https://yarnpkg.com/lang/en/docs/cli/global/).
-- Install nodemon, a monitor for changes in source code and automatically restarts when change is detected. 
-  - `yarn global add nodemon`
-- Install all packages listed in the package.json.
-  - `yarn install`
+Use Node.js 24 or newer.
 
-## Run the server locally
-- Run sass watcher in one terminal. Sass watches the .scss files for changes and outputs the css version into the .css files. 
-  - `sass public/css/style.scss public/css/style.css  --watch`
-- Run nodemon in another terminal tab. Nodemon watches for any changes in the .js files and updates the server correspondingly.
-  - `nodemon`
-  - Check the server at [http://localhost:5000/](localhost:5000).
-  - To restart the server without exiting nodemon, type  `rs`. 
+```sh
+npm ci
+npm start
+```
 
+Open http://localhost:5000/. Restart the preview after editing templates, styles, or site data to rebuild the pages.
+
+## Editing
+
+- Page content lives in `views/`, with common layout components in `views/partials/`.
+- The public board roster and house scores live in `scripts/site-data.js`.
+- Edit `public/css/style.css` for styling and `public/js/interactions.js` for browser interactions.
+- Only media referenced by a page or stylesheet is included in the generated public output.
+
+## Static deployment
+
+Run `npm run build` to generate `dist/`. Vercel is configured to serve that directory as static files. The local preview server is used only for development.
+
+The site does not accept form submissions or store visitor information. Calendar, photo album, video, newsletter, social media, and donation links open services when selected by a visitor. Fonts, styles, scripts, and displayed media are hosted locally. The contact page links to WATT's public email address.

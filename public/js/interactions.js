@@ -1,3 +1,59 @@
+function enableNavigation() {
+  const nav = document.querySelector('.site-nav');
+  if (!nav) return;
+
+  const mobileToggle = nav.querySelector('[data-nav-toggle]');
+  const menu = document.getElementById(mobileToggle.getAttribute('aria-controls'));
+  const menuToggles = [...nav.querySelectorAll('[data-menu-toggle]')];
+
+  function closeDropdowns(except) {
+    for (const toggle of menuToggles) {
+      if (toggle === except) continue;
+      toggle.parentElement.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function setMobileOpen(open) {
+    menu.classList.toggle('in', open);
+    mobileToggle.classList.toggle('collapsed', !open);
+    mobileToggle.setAttribute('aria-expanded', String(open));
+    if (!open) closeDropdowns();
+  }
+
+  mobileToggle.addEventListener('click', () => setMobileOpen(!menu.classList.contains('in')));
+  for (const toggle of menuToggles) {
+    toggle.addEventListener('click', event => {
+      event.preventDefault();
+      const open = !toggle.parentElement.classList.contains('open');
+      closeDropdowns(toggle);
+      toggle.parentElement.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    toggle.addEventListener('keydown', event => {
+      if (event.key === ' ') {
+        event.preventDefault();
+        toggle.click();
+      }
+    });
+  }
+
+  document.addEventListener('click', event => {
+    if (!nav.contains(event.target)) closeDropdowns();
+  });
+  nav.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const open = menuToggles.find(toggle => toggle.parentElement.classList.contains('open'));
+    if (open) {
+      closeDropdowns();
+      open.focus();
+    } else if (menu.classList.contains('in')) {
+      setMobileOpen(false);
+      mobileToggle.focus();
+    }
+  });
+}
+
 function enableLabDayPicker(select) {
   const table = document.getElementById(select.getAttribute('aria-controls'));
   if (!table || !table.rows.length) return;
@@ -85,6 +141,22 @@ function enableBackToTop() {
   updateVisibility();
 }
 
+function enableBannerHighlight() {
+  const banner = document.querySelector('.home-banner');
+  if (!banner || !window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+
+  banner.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch') return;
+    const bounds = banner.getBoundingClientRect();
+    banner.style.setProperty('--highlight-x', `${event.clientX - bounds.left}px`);
+    banner.style.setProperty('--highlight-y', `${event.clientY - bounds.top}px`);
+    banner.classList.add('is-pointer-over');
+  });
+  banner.addEventListener('pointerleave', () => banner.classList.remove('is-pointer-over'));
+}
+
+enableNavigation();
 document.querySelectorAll('.lab-day-picker select').forEach(enableLabDayPicker);
 enableProjectFilters();
 enableBackToTop();
+enableBannerHighlight();

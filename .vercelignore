@@ -7,6 +7,8 @@ public/img/boardmembers23p2
 public/img/boardmembers22
 public/img/boardmembers18
 public/img/boardmembers17
-# The archive page uses Google Photos embeds, not these local source photos.
+# The archive links to Google Photos; these local source photos are not published.
 public/img/eventphotos
 yarn-error.log
+
+dist/

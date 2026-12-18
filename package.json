@@ -1,30 +1,16 @@
 {
   "name": "watt-site",
   "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
+  "private": true,
   "scripts": {
-    "start": "node server.js"
+    "build": "node scripts/build.js",
+    "start": "npm run build && node scripts/preview.js"
   },
   "dependencies": {
-    "express": "^4.16.3",
-    "hbs": "^4.0.1",
-    "morgan": "^1.8.2",
-    "nodemailer": ">=10.0.9",
-    "nodemailer-mailgun-transport": "^2.1.5"
+    "handlebars": "4.7.9"
   },
   "engines": {
     "node": "24.x"
   },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/tanzeelak/watt-site"
-  },
-  "author": "",
-  "keywords": [
-    "node",
-    "heroku",
-    "express"
-  ],
   "license": "ISC"
 }
