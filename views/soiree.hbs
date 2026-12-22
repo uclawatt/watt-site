@@ -6,11 +6,12 @@
             <header class="soiree-heading">
                 <p class="soiree-invited">You&rsquo;re invited</p>
                 <h1 class="section-heading" id="soiree-title">STEMinist Soir&eacute;e</h1>
+                <p class="soiree-theme">Midnight Fairy Garden</p>
 
                 <dl class="soiree-details">
                     <div>
                         <dt>When</dt>
-                        <dd><time datetime="2027-01-23T17:00:00-08:00">Saturday, January 23, 2027 at 5 p.m. PT</time></dd>
+                        <dd>Saturday, January 23, 2027<br><time id="soiree-start" datetime="2027-01-23T17:00:00-08:00">5</time>&ndash;<time datetime="2027-01-23T20:00:00-08:00">8 p.m. PT</time></dd>
                     </div>
                     <div>
                         <dt>Where</dt>
@@ -20,8 +21,20 @@
             </header>
 
             <div class="soiree-actions">
+                <a class="donation-link soiree-rsvp" id="soiree-rsvp" href="https://forms.gle/9Fkdu3AqszX1uvSq7">RSVP for the Soir&eacute;e</a>
                 <a class="soiree-faq-link" href="#faq">Read the FAQ</a>
             </div>
+
+            <section class="soiree-countdown" aria-labelledby="soiree-countdown-title" hidden>
+                <h2 id="soiree-countdown-title" class="soiree-countdown-title">The magic begins in&hellip;</h2>
+                <div class="soiree-countdown-grid" role="timer" aria-label="Time until the Soir&eacute;e" aria-live="off">
+                    <div class="soiree-countdown-unit"><span data-countdown-unit="days">00</span><span>Days</span></div>
+                    <div class="soiree-countdown-unit"><span data-countdown-unit="hours">00</span><span>Hours</span></div>
+                    <div class="soiree-countdown-unit"><span data-countdown-unit="minutes">00</span><span>Minutes</span></div>
+                    <div class="soiree-countdown-unit"><span data-countdown-unit="seconds">00</span><span>Seconds</span></div>
+                </div>
+                <p class="soiree-countdown-complete" role="status" hidden>The countdown is complete!</p>
+            </section>
 
             <div class="home-whatwedo soiree-invitation">
                 <figure class="custom-container1 soiree-photos">
@@ -30,25 +43,29 @@
                     <figcaption>Photos from past STEMinist Soir&eacute;es</figcaption>
                 </figure>
                 <div class="custom-container1">
-                    <p class="fam-card-description">WATT is excited to invite you to our third annual STEMinist Soir&eacute;e, a celebration of women in STEM! Join us for fun mocktails, a catered dinner, whimsical d&eacute;cor, and an evening with some of UCLA&rsquo;s most inspiring women in STEM.</p>
-                    <p class="fam-card-description">Come make a pin, get your face painted, try your hand at trivia, and see what other surprises we have in store.</p>
+                    <p class="fam-card-description">WATT is excited to invite you to our third annual STEMinist Soiree in celebration of women. Dress up for a midnight fairy garden-themed night of whimsy with fun mocktails, delicious catering, and UCLA&rsquo;s most inspiring women in STEM! The evening will feature interactive activities including diy terrariums, pin-making, a wishing tree, trivia, and more, so you can relax, have fun, and meet new people! We are inviting industry representatives, UCLA engineering faculty, and alumni, offering a unique opportunity to connect with professionals during the night!</p>
+                    <p class="fam-card-description">RSVP here: <a href="https://forms.gle/9Fkdu3AqszX1uvSq7">https://forms.gle/9Fkdu3AqszX1uvSq7</a> and get ready for a night to remember! &#x2728;</p>
                 </div>
             </div>
         </section>
 
         <section class="page-content giving-card soiree-faq" id="faq" aria-labelledby="soiree-faq-title">
-            <h2 class="section-heading" id="soiree-faq-title">Frequently asked questions</h2>
+            <h2 class="section-heading" id="soiree-faq-title">Frequently Asked Questions</h2>
             <details class="soiree-question" open>
-                <summary>What&rsquo;s the dress code?</summary>
-                <p>The dress code is <strong>semi-formal</strong>. A dress, a dressy jumpsuit, or trousers or a skirt with a dressy top are all great options. Pick something you feel comfortable celebrating in.</p>
+                <summary>What is the Dress Code?</summary>
+                <p>The dress-code is semi-formal. A dress, a dressy jumpsuit, or trousers or a skirt with a dressy top are all great options. It is also recommended that you wear something warm/layer up (bring a coat or jacket!), as we will be eating outdoors on the patio.</p>
             </details>
             <details class="soiree-question">
                 <summary>Is this a recruiting event?</summary>
-                <p>No r&eacute;sum&eacute; needed! Come enjoy the evening, meet other students, and get to know UCLA faculty, alumni, and industry guests in a relaxed setting.</p>
+                <p>No. Do not bring your resumes. This event is a chance to chat with alumni, faculty, corporations, and people on a more personal level. Take this as an opportunity to relax and have fun, but also to learn from people with similar interests and backgrounds.</p>
             </details>
             <details class="soiree-question">
-                <summary>Who can I ask if I have another question?</summary>
-                <p>Caroline and Jolie are happy to help. Send your Soir&eacute;e questions to <a href="mailto:wie.ieee.ucla@gmail.com">wie.ieee.ucla@gmail.com</a>.</p>
+                <summary>Is this a free event?</summary>
+                <p>Yes, but please make sure to <a href="https://forms.gle/9Fkdu3AqszX1uvSq7">RSVP</a> so that we can prepare accordingly and accommodate the right number of people :)</p>
+            </details>
+            <details class="soiree-question">
+                <summary>Who can answer my not-so-frequently-asked questions?</summary>
+                <p>Please email <a href="mailto:jolieyang29@g.ucla.edu">jolieyang29@g.ucla.edu</a> and/or <a href="mailto:cchen07@g.ucla.edu">cchen07@g.ucla.edu</a> for any additional questions you may have.</p>
             </details>
         </section>
     </div>

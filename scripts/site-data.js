@@ -95,7 +95,9 @@ const houseScores = [
 ];
 
 function getHousePodium(houses) {
-  const standings = houses.slice().sort((first, second) => second.points - first.points);
+  const standings = houses
+    .map(house => ({ ...house, nameParts: house.name.split(/(?<=[a-z])(?=[A-Z])/) }))
+    .sort((first, second) => second.points - first.points);
   const placeLabels = ['1st place', '2nd place', '3rd place'];
   const podium = [];
 

@@ -186,8 +186,53 @@ function enableCalendarEmbed() {
   toggle.hidden = false;
 }
 
+function enableSoireeCountdown() {
+  const countdown = document.querySelector('.soiree-countdown');
+  if (!countdown) return;
+
+  const startsAt = Date.parse(document.getElementById('soiree-start').dateTime);
+  if (!Number.isFinite(startsAt)) return;
+
+  const units = ['days', 'hours', 'minutes', 'seconds'].map(unit =>
+    countdown.querySelector('[data-countdown-unit="' + unit + '"]')
+  );
+  const completion = countdown.querySelector('.soiree-countdown-complete');
+  let timer;
+
+  function stop() {
+    window.clearTimeout(timer);
+  }
+
+  function update() {
+    stop();
+    const remaining = Math.max(0, startsAt - Date.now());
+    const seconds = Math.ceil(remaining / 1000);
+    const values = [
+      Math.floor(seconds / 86400),
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60,
+    ];
+    units.forEach((unit, index) => {
+      unit.textContent = String(values[index]).padStart(2, '0');
+    });
+    completion.hidden = remaining > 0;
+
+    if (remaining > 0 && !document.hidden) {
+      timer = window.setTimeout(update, remaining % 1000 || 1000);
+    }
+  }
+
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pagehide', stop);
+  window.addEventListener('pageshow', update);
+  update();
+  countdown.hidden = false;
+}
+
 enableNavigation();
 enableCalendarEmbed();
+enableSoireeCountdown();
 document.querySelectorAll('.lab-day-picker select').forEach(enableLabDayPicker);
 enableProjectFilters();
 enableBackToTop();

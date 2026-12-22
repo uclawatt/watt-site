@@ -77,7 +77,7 @@
         </div>
 
         <section class="house-podium" aria-labelledby="house-podium-title">
-            <h2 id="house-podium-title">House Podium</h2>
+            <h2 id="house-podium-title"><img src="/img/logos/watt-logo-green.png" alt="" width="28" height="36"> House Podium</h2>
             <ol class="house-placements" role="list">
                 {{#each housePodium}}
                 <li data-rank="{{rank}}">
@@ -85,13 +85,13 @@
                         {{#each houses}}
                         <li class="house-{{id}}">
                             <img src="/img/mentorship/{{logo}}" alt="" width="64" height="64" loading="lazy" decoding="async">
-                            <span>{{name}}</span>
+                            <span>{{#each nameParts}}{{this}}{{#unless @last}}<wbr>{{/unless}}{{/each}}</span>
                         </li>
                         {{/each}}
                     </ul>
                     <div class="house-podium-step">
                         <strong>{{#if tied}}Tied for {{/if}}{{label}}</strong>
-                        <span>{{points}} pts</span>
+                        <span class="house-podium-score">{{points}} <small>pts</small></span>
                     </div>
                 </li>
                 {{/each}}
